@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Surprise For You 💗</title>
+
+    <style>
+
+        /* Universal Selector */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        :root {
+            --primary: #e987a8;
+            --secondary: #fce4ec;
+            --background: #fff7fa;
+            --white: #ffffff;
+            --dark: #593b47;
+            --text: #896d78;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Background Decorations */
+        .hearts {
+            position: fixed;
+            top: 15%;
+            left: 8%;
+            color: #f2b5c9;
+            font-size: 45px;
+            opacity: 0.5;
+            animation: float 4s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        .heart-two {
+            top: 65%;
+            left: 88%;
+            animation-delay: 1s;
+        }
+
+        .heart-three {
+            top: 80%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .welcome-content {
+            max-width: 600px;
+        }
+
+        .top-text {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .welcome h1 {
+            font-family: Georgia, serif;
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h1 span,
+        h2 span {
+            color: var(--primary);
+        }
+
+        .welcome-content > p:not(.top-text):not(.hint) {
+            color: var(--text);
+            line-height: 1.8;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        /* Envelope */
+        .envelope-container {
+            margin: 70px auto 40px;
+            width: 180px;
+            height: 125px;
+            perspective: 800px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 180px;
+            height: 125px;
+            cursor: pointer;
+            transition: 0.5s;
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #f5a9c0;
+            border-radius: 5px;
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: #ee9ab5;
+            clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+            border-radius: 5px;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 65%;
+            background: #f8bfd0;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.7s;
+            z-index: 3;
+        }
+
+        .letter {
+            position: absolute;
+            width: 85%;
+            height: 85%;
+            background: white;
+            top: 5%;
+            left: 7.5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+            font-family: Georgia, serif;
+            font-size: 18px;
+            transition: 0.7s;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope.open .letter {
+            transform: translateY(-85px);
+        }
+
+        /* Buttons */
+        .main-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .main-btn:hover {
+            background: var(--dark);
+            transform: translateY(-4px);
+        }
+
+        .hint {
+            color: var(--text);
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        /* Hide Sections */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Letter Section */
+        .letter-section,
+        .final-section {
+            min-height: 100vh;
+            padding: 70px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .letter-card,
+        .final-card {
+            max-width: 650px;
+            width: 100%;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(200, 120, 150, 0.12);
+        }
+
+        .letter-card h2 {
+            font-family: Georgia, serif;
+            font-size: 35px;
+            margin-bottom: 30px;
+        }
+
+        .letter-card > p:not(.top-text) {
+            color: var(--text);
+            line-height: 2;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .signature {
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+
+        /* Section Heading */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .section-heading > p:last-child {
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* Compliments Section */
+        .compliments,
+        .memories {
+            min-height: 100vh;
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .compliment-card {
+            min-height: 240px;
+            position: relative;
+            cursor: pointer;
+            perspective: 1000px;
+        }
+
+        .card-front,
+        .card-back {
+            position: absolute;
+            inset: 0;
+            background: white;
+            border-radius: 18px;
+            padding: 30px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            box-shadow: 0 8px 25px rgba(200, 120, 150, 0.1);
+            transition: transform 0.6s;
+            backface-visibility: hidden;
+        }
+
+        .card-front span {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .card-front h3 {
+            font-family: Georgia, serif;
+            margin-bottom: 12px;
+        }
+
+        .card-front p {
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .card-back {
+            background: var(--secondary);
+            color: var(--dark);
+            line-height: 1.8;
+            transform: rotateY(180deg);
+        }
+
+        .compliment-card.active .card-front {
+            transform: rotateY(180deg);
+        }
+
+        .compliment-card.active .card-back {
+            transform: rotateY(0deg);
+        }
+
+        /* Memories */
+        .photo-container {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .photo {
+            background: white;
+            padding: 12px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(200, 120, 150, 0.1);
+            transition: 0.3s;
+        }
+
+        .photo:hover {
+            transform: translateY(-8px) rotate(-2deg);
+        }
+
+        .photo img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .photo p {
+            color: var(--text);
+            font-family: Georgia, serif;
+            font-style: italic;
+            margin: 15px 0 8px;
+        }
+
+        /* Final Section */
+        .big-heart {
+            font-size: 65px;
+            margin-bottom: 25px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .final-card h1 {
+            font-family: Georgia, serif;
+            font-size: 40px;
+            line-height: 1.4;
+            margin-bottom: 25px;
+        }
+
+        .final-card > p:not(.top-text) {
+            color: var(--text);
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .final-card h3 {
+            color: var(--primary);
+            font-family: Georgia, serif;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 700px) {
+
+            .welcome h1 {
+                font-size: 38px;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+            }
+
+            .photo-container {
+                grid-template-columns: 1fr;
+                max-width: 350px;
+            }
+
+            .photo img {
+                height: 300px;
+            }
+
+            .letter-card,
+            .final-card {
+                padding: 35px 22px;
+            }
+
+            .letter-card h2,
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .final-card h1 {
+                font-size: 32px;
+            }
+
+            .compliments,
+            .memories {
+                padding: 65px 6%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Background Decorations -->
+    <div class="hearts">♡</div>
+    <div class="hearts heart-two">♡</div>
+    <div class="hearts heart-three">✿</div>
+
+
+    <!-- Welcome Section -->
+    <section class="welcome" id="welcome">
+
+        <div class="welcome-content">
+
+            <p class="top-text">A LITTLE SOMETHING FOR YOU</p>
+
+            <h1>
+                Hey, <span>DIVYA!!</span> 🌷
+            </h1>
+
+            <p>
+                I made something special for you.
+                It's not much, but I hope it makes you smile.
+            </p>
+
+            <div class="envelope-container">
+
+                <div class="envelope" id="envelope">
+
+                    <div class="envelope-back"></div>
+
+                    <div class="letter">
+                        <span>For You ♡</span>
+                    </div>
+
+                    <div class="envelope-front"></div>
+
+                    <div class="envelope-flap"></div>
+
+                </div>
+
+            </div>
+
+            <button class="main-btn" id="openBtn">
+                Open Your Surprise 💌
+            </button>
+
+            <p class="hint">Made with a little love and lots of care.</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Letter Section -->
+    <section class="letter-section hidden" id="letterSection">
+
+        <div class="letter-card">
+
+            <p class="top-text">A SMALL NOTE FOR YOU ♡</p>
+
+            <h2>Dear <span>Divya</span>,</h2>
+
+            <p>
+             I just wanted to remind you.
+            </p>
+
+            <p>
+                You have a beautiful way of making ordinary
+                moments feel. Your smile, your kindness,
+                and your personality are some of the little
+                things that make you amazing.
+            </p>
+
+            <p>
+                This little website is just a way of saying
+                that you are appreciated. Never underestimate
+                how wonderful you are.
+            </p>
+
+            <p class="signature">
+                With lots of good wishes, ♡
+            </p>
+
+            <button class="main-btn" id="nextBtn">
+                There's More For You ✨
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Compliments Section -->
+    <section class="compliments hidden" id="compliments">
+
+        <div class="section-heading">
+
+            <p class="top-text">A FEW LITTLE THINGS</p>
+
+            <h2>Things That Make You <span>Special</span></h2>
+
+            <p>Tap each card to discover a little compliment.</p>
+
+        </div>
+
+        <div class="cards-container">
+
+            <div class="compliment-card">
+
+                <div class="card-front">
+                    <span>🌸</span>
+                    <h3>Your Kindness</h3>
+                    <p>Tap to reveal ♡</p>
+                </div>
+
+                <div class="card-back">
+                    Your kind heart makes you beautiful
+                    in ways words cannot explain. 💗
+                </div>
+
+            </div>
+
+
+            <div class="compliment-card">
+
+                <div class="card-front">
+                    <span>😊</span>
+                    <h3>Your Smile</h3>
+                    <p>Tap to reveal ♡</p>
+                </div>
+
+                <div class="card-back">
+                    Your smile has the power to make
+                    an ordinary day brighter. 🌷
+                </div>
+
+            </div>
+
+
+            <div class="compliment-card">
+
+                <div class="card-front">
+                    <span>🦋</span>
+                    <h3>Your Personality</h3>
+                    <p>Tap to reveal ♡</p>
+                </div>
+
+                <div class="card-back">
+                    There is something unique about you.
+                    Never stop being yourself. ✨
+                </div>
+
+            </div>
+
+        </div>
+
+        <button class="main-btn" id="galleryBtn">
+            One More Surprise 📸
+        </button>
+
+    </section>
+
+
+    <!-- Memories Section -->
+    <section class="memories hidden" id="memories">
+
+        <div class="section-heading">
+
+            <p class="top-text">LITTLE MOMENTS</p>
+
+            <h2>A Few <span>Memories</span></h2>
+
+            <p>Some pictures deserve a special place.</p>
+
+        </div>
+
+        <div class="photo-container">
+
+            <div class="photo">
+                <img src="1.jpeg" alt="Memory 1">
+                <p>A beautiful moment ♡</p>
+            </div>
+
+            <div class="photo">
+                <img src="2.jpeg" alt="Her picture">
+                <p>Just being you 🌸</p>
+            </div>
+
+            <div class="photo">
+                <img src="3.jpeg" alt="Memory 2">
+                <p>A lovely memory ✨</p>
+            </div>
+
+        </div>
+
+        <button class="main-btn" id="finalBtn">
+            The Final Surprise 💗
+        </button>
+
+    </section>
+
+
+    <!-- Final Surprise -->
+    <section class="final-section hidden" id="finalSection">
+
+        <div class="final-card">
+
+            <div class="big-heart">💗</div>
+
+            <p class="top-text">ONE LAST THING</p>
+
+            <h1>
+                Never Forget How <span>Special</span> You Are!
+            </h1>
+
+            <p>
+                I hope you always find reasons to smile,
+                people who value you, and happiness in
+                even the smallest things.
+            </p>
+
+            <h3>Stay happy. Stay amazing. Stay YOU! 🌷</h3>
+
+            <button class="main-btn" id="againBtn">
+                See It Again ↻
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        Made specially for you with ♡
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        // Selecting HTML Elements
+
+        const envelope = document.getElementById("envelope");
+
+        const openBtn = document.getElementById("openBtn");
+
+        const welcome = document.getElementById("welcome");
+        const letterSection = document.getElementById("letterSection");
+        const compliments = document.getElementById("compliments");
+        const memories = document.getElementById("memories");
+        const finalSection = document.getElementById("finalSection");
+
+
+        // Function to Show Sections
+
+        function showSection(section) {
+
+            welcome.classList.add("hidden");
+            letterSection.classList.add("hidden");
+            compliments.classList.add("hidden");
+            memories.classList.add("hidden");
+            finalSection.classList.add("hidden");
+
+            section.classList.remove("hidden");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // Open Envelope
+
+        openBtn.addEventListener("click", function() {
+
+            envelope.classList.add("open");
+
+            openBtn.disabled = true;
+
+            setTimeout(function() {
+
+                showSection(letterSection);
+
+            }, 1000);
+
+        });
+
+
+        // Next Button
+
+        document.getElementById("nextBtn").addEventListener("click", function() {
+
+            showSection(compliments);
+
+        });
+
+
+        // Flip Compliment Cards
+
+        const cards = document.querySelectorAll(".compliment-card");
+
+        cards.forEach(function(card) {
+
+            card.addEventListener("click", function() {
+
+                card.classList.toggle("active");
+
+            });
+
+        });
+
+
+        // Gallery Button
+
+        document.getElementById("galleryBtn").addEventListener("click", function() {
+
+            showSection(memories);
+
+        });
+
+
+        // Final Surprise Button
+
+        document.getElementById("finalBtn").addEventListener("click", function() {
+
+            showSection(finalSection);
+
+        });
+
+
+        // Restart Website
+
+        document.getElementById("againBtn").addEventListener("click", function() {
+
+            envelope.classList.remove("open");
+
+            openBtn.disabled = false;
+
+            cards.forEach(function(card) {
+
+                card.classList.remove("active");
+
+            });
+
+            showSection(welcome);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
